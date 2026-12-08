@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "댕댕",
+  "short_name": "댕댕",
+  "description": "댕댕이랑 함께 갈 수 있는 카페와 음식점을 찾아보세요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#69400b",
+  "icons": [
+    {"src": "assets/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

@@ -112,3 +112,19 @@ body.has-tray .back-to-top{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 @media(max-width:360px){.category-tabs button{font-size:14px}.category-tabs span[data-category-count]{font-size:13px}}
 
 .intro h1 .title-soft{color:#b08a67}
+
+/* Installation stays below the header without covering search or the map. */
+.install-bar{display:flex;justify-content:flex-end;padding-top:12px}
+.install-bar:has(>button[hidden]){display:none}
+.install-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 15px;border:1px solid #d9cbbc;border-radius:9px;background:#fffdf8;color:var(--brand);font:inherit;font-size:14px;font-weight:650;white-space:nowrap}
+.install-button[hidden]{display:none}
+.install-button:hover{background:#f3ebdd}
+.install-button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.install-button:disabled{opacity:.6;cursor:wait}
+.install-dialog{width:min(460px,calc(100% - 32px))}
+.install-icon{display:block;border-radius:14px;margin-bottom:16px}
+.install-dialog h2{font-size:21px;line-height:1.4;padding-right:20px}
+#installInstructions{font-size:16px;line-height:1.9;margin-top:16px;word-break:keep-all}
+.install-note{font-size:13px;line-height:1.8;color:var(--muted);margin-top:18px}
+@media(max-width:760px){.install-bar{padding-top:8px}.install-button{padding-inline:12px}}
+@media(display-mode:standalone){.install-bar{display:none}}
