@@ -8,3 +8,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://chocho.site/sitemap.xml

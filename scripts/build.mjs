@@ -7,6 +7,7 @@ const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const {validate}=createRequire(import.meta.url)('./validate-data.cjs');
 const {publicData,assertPublicFile}=createRequire(import.meta.url)('./publication.cjs');
 const {loadSourceData}=createRequire(import.meta.url)('./source-data.cjs');
+const {createDiscovery}=createRequire(import.meta.url)('./search-discovery.cjs');
 async function checkPublicFiles(directory,prefix=''){
  for(const entry of await readdir(directory,{withFileTypes:true})){
   const relative=prefix+entry.name;
@@ -21,6 +22,9 @@ await checkPublicFiles(path.join(root,'public'));
 const data=validate(publicData(validate(loadSourceData(root))));
 const generated=`/* Generated public display data. Edit the local source and rebuild. */\n(function(root){const data=${JSON.stringify(data)};if(typeof module!=='undefined')module.exports=data;else root.CAFE_DATA=data;})(typeof window!=='undefined'?window:globalThis);\n`;
 await writeFile(path.join(root,'public/data.js'),generated);
+const discovery=createDiscovery(data);
+await writeFile(path.join(root,'public/sitemap.xml'),discovery.sitemap);
+await writeFile(path.join(root,'public/rss.xml'),discovery.rss);
 await rm(path.join(root,'dist'),{force:true,recursive:true});
 await cp(path.join(root,'public'),path.join(root,'dist'),{recursive:true});
 // Content versions prevent a new HTML page from loading cached scripts/data.

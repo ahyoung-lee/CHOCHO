@@ -15,7 +15,7 @@ function publicData(data){
   }))
  };
 }
-const publicFiles=new Set(['index.html','styles.css','app.js','data.js','origin-search.js','naver-map.js','reveal.js','icon.svg','pwa.js','sw.js','manifest.webmanifest','site-guard.js','robots.txt']);
+const publicFiles=new Set(['index.html','styles.css','app.js','data.js','origin-search.js','naver-map.js','reveal.js','icon.svg','pwa.js','sw.js','manifest.webmanifest','site-guard.js','robots.txt','sitemap.xml','rss.xml']);
 function assertPublicFile(file){
  const parts=file.split('/');
  const asset=parts[0]==='assets'&&parts.length>1&&parts.every(part=>part&&!part.startsWith('.'))&&/\.(png|jpe?g|webp|svg|ico|avif|gif)$/i.test(file);

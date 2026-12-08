@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))),process.argv.includes('--dist')?'dist':'public');
 const rawPort=process.env.PORT||'3000',port=Number(rawPort);
 if(!Number.isInteger(port)||port<1||port>65535)throw new Error('PORT는 1–65535 사이 정수여야 합니다.');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json; charset=utf-8','.json':'application/json; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json; charset=utf-8','.json':'application/json; charset=utf-8'};
 http.createServer(async(req,res)=>{
  try{
   const raw=new URL(req.url,'http://localhost').pathname;
