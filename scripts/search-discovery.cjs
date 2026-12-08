@@ -1,6 +1,6 @@
 const HOME='https://chocho.site/';
-const TITLE='댕댕 | 애견동반 음식점·카페 찾기';
-const DESCRIPTION='반려견과 함께 갈 수 있는 카페, 음식점, 술집과 애견 운동장을 찾아보세요. 내 주변 업체와 주차·실내·테라스 동반 조건을 지도에서 확인하세요.';
+const TITLE='댕댕이랑 좀 들어갈게.';
+const DESCRIPTION='반려견 동반 카페, 음식점, 술집 등 찾는 플랫폼';
 const xml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 function createDiscovery(data){
  const day=data.checkedAt;
