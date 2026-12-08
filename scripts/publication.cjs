@@ -9,12 +9,13 @@ function publicData(data){
   places:data.places.map(place=>({
    ...pick(place,fields),
    ...(place.registration?{registration:pick(place.registration,['updatedAt'])}:{}),
+   ...(place.registration&&place.largeDogPlayground?{largeDogPlaygroundEvidence:'운영자가 직접 등록한 운동장·대형견 이용 조건입니다. 방문 전 업체에 확인해 주세요.'}:{}),
    evidence:place.registration?'운영자가 직접 등록한 업체·동반 조건입니다. 전화·현장 확인을 뜻하지 않으며 방문 전 업체에 확인해 주세요.':place.evidence,
    sources:(place.sources||[]).map(source=>pick(source,['name','url','type','checkedAt']))
   }))
  };
 }
-const publicFiles=new Set(['index.html','styles.css','app.js','data.js','origin-search.js','naver-map.js','reveal.js','icon.svg','pwa.js','sw.js','manifest.webmanifest']);
+const publicFiles=new Set(['index.html','styles.css','app.js','data.js','origin-search.js','naver-map.js','reveal.js','icon.svg','pwa.js','sw.js','manifest.webmanifest','site-guard.js','robots.txt']);
 function assertPublicFile(file){
  const parts=file.split('/');
  const asset=parts[0]==='assets'&&parts.length>1&&parts.every(part=>part&&!part.startsWith('.'))&&/\.(png|jpe?g|webp|svg|ico|avif|gif)$/i.test(file);

@@ -1,0 +1,10 @@
+# Voluntary crawler policy. This file does not authenticate or block requests.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /

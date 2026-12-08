@@ -9,6 +9,7 @@ for(const p of published.places){
  assert.equal(p.registration?.row,undefined,'workbook row must stay out of browser data');
  assert.equal(p.coordinateEvidence,undefined,'coordinate investigation must stay out of browser data');
  assert(!/\.xlsx|\d+행/.test(p.evidence),'public evidence must not expose workbook locations');
+ assert(!/엑셀|\d+행/.test(p.largeDogPlaygroundEvidence||''),'large-dog evidence must not expose workbook rows');
 }
 const {publicData,assertPublicFile}=require('../scripts/publication.cjs');
 const extra=structuredClone(source);
@@ -17,7 +18,7 @@ assert(!JSON.stringify(publicData(extra)).includes('DO NOT PUBLISH'),'new intern
 assert.deepEqual(published,publicData(source));
 assert.deepEqual(publicData(published),published,'public-only builds must preserve the published dataset');
 const tracked=execFileSync('git',['ls-files','-z'],{cwd:require('node:path').join(__dirname,'..'),encoding:'utf8'}).split('\0').filter(Boolean);
-assert.deepEqual(tracked.filter(file=>file.startsWith('data/')||/\.(xlsx|xls|xlsm|xlsb)$/i.test(file)),[],'raw source files must not be tracked in the public repository');
+assert.deepEqual(tracked.filter(file=>file.startsWith('data/')||/\.(xlsx|xls|xlsm|xlsb|psd|psb|ai|sketch|fig)$/i.test(file)),[],'raw source files must not be tracked in the public repository');
 for(const origin of Object.keys(source.origins)){
  const state={...core.defaultState(),origin};
  assert.deepEqual(core.filterPlaces(published,state).map(p=>p.id),core.filterPlaces(source,state).map(p=>p.id));

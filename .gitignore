@@ -15,6 +15,11 @@ __pycache__/
 *.xls
 *.xlsm
 *.xlsb
+*.psd
+*.psb
+*.ai
+*.sketch
+*.fig
 ~$*
 # Workbook imports and investigation snapshots are local-only, not website assets.
 /data/
