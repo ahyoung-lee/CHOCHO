@@ -37,6 +37,28 @@ test('page load requests browser location permission once',()=>assert.equal(loca
 test('map initially fits South Korea including Jeju and Dokdo',()=>{assert(app.map.zoom<10);const {w,h}=app.map.size(),center=core.project(app.map.center.lat,app.map.center.lng,app.map.zoom);for(const p of [{lat:33.1,lng:126.1},{lat:38.6,lng:128.4},{lat:37.24,lng:131.87}]){const xy=core.project(p.lat,p.lng,app.map.zoom);assert(Math.abs(xy.x-center.x)<w/2);assert(Math.abs(xy.y-center.y)<h/2);}});
 const click=(selector,dataset)=>{const t=new Element('dynamic');t.dataset=dataset;t.closest=s=>s===selector?t:null;for(const f of documentListeners.click)f({target:t});};
 test('DOM initialization renders 7 synchronized cards and map markers',()=>{assert.equal(elements.resultCount.textContent,7);assert.equal((elements.results.innerHTML.match(/class="place-card/g)||[]).length,7);assert.equal((elements.markerLayer.innerHTML.match(/data-marker=/g)||[]).length,7);assert(elements.compareTray.hidden);});
+
+test('venue names show five empty rating stars without inventing review scores',()=>{
+ assert.equal((elements.results.innerHTML.match(/class="venue-rating"/g)||[]).length,7);
+ assert.equal((elements.results.innerHTML.match(/class="rating-star"/g)||[]).length,35);
+ assert.equal((elements.mapSelection.innerHTML.match(/class="rating-star"/g)||[]).length,5);
+ assert(elements.mapSelection.innerHTML.includes('리뷰보기'));
+ assert(elements.mapSelection.innerHTML.includes('aria-expanded="false"'));
+ assert(elements.selectedReviews.hidden);
+});
+test('selected venue reviews expand and collapse and reset on a different selection',()=>{
+ const first=app.state.selected;
+ click('[data-review-toggle]',{reviewToggle:first});assert.equal(elements.selectedReviews.hidden,false);
+ app.render();assert(elements.mapSelection.innerHTML.includes('aria-expanded="true"'));
+ assert(elements.selectedReviewsTitle.textContent.includes(app.getFiltered().find(p=>p.id===first).name));
+ click('[data-review-toggle]',{reviewToggle:first});assert.equal(elements.selectedReviews.hidden,true);
+ click('[data-review-toggle]',{reviewToggle:first});assert.equal(elements.selectedReviews.hidden,false);
+ const second=app.getFiltered().find(p=>p.id!==first).id;
+ app.selectPlace(second);assert.equal(elements.selectedReviews.hidden,true);
+ app.selectPlace(first);assert.equal(elements.selectedReviews.hidden,true);
+ click('[data-review-toggle]',{reviewToggle:second});assert.equal(elements.selectedReviews.hidden,true,'stale controls must not open another venue');
+ app.reset();
+});
 test('DOM condition chips combine parking and indoor filters',()=>{click('[data-toggle]',{toggle:'parking'});assert(app.getFiltered().every(p=>p.parking));click('[data-toggle]',{toggle:'indoor'});assert(app.getFiltered().every(p=>p.indoor&&p.parking));app.reset();});
 test('DOM search empty state and filter reset recover all data',()=>{elements.search.value='NO_RESULTS';elements.search.fire('input');assert.equal(app.getFiltered().length,0);assert(elements.results.innerHTML.includes('장소가 없어요'));assert.equal((elements.markerLayer.innerHTML.match(/data-marker=/g)||[]).length,0);elements.reset.fire('click');assert.equal(app.getFiltered().length,7);});
 test('DOM card-map selection stays synchronized',()=>{click('[data-marker]',{marker:'mongle'});assert.equal(app.state.selected,'mongle');assert(elements.mapSelection.innerHTML.includes('몽글브라운'));assert(elements.results.innerHTML.includes('selected" id="card-mongle'));click('[data-select]',{select:'coco'});assert.equal(app.state.selected,'coco');});

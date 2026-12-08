@@ -121,6 +121,21 @@ footer{flex-direction:column;align-items:center;gap:4px}
 .footer-email{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .footer-email:hover{text-decoration:underline}
 
+/* Empty review ratings; future reviewed stars use the yellow filled state. */
+.card-name-row,.selection-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.card-name-row .card-name,.selection-name-row strong{min-width:0;overflow-wrap:anywhere}
+.venue-rating{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;line-height:1;vertical-align:middle}
+.rating-star{display:block;width:16px;height:16px;fill:none;stroke:#111;stroke-width:1.5;stroke-linejoin:round}
+.rating-star.is-filled{fill:#facc15}
+.selection-top{flex-wrap:wrap}
+.selection-title-block{flex:1 1 100%;min-width:0}
+.reviews-toggle{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 6px;color:var(--brand);font-size:13px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.reviews-toggle[aria-expanded=true]{font-weight:700}
+.venue-reviews{margin:0 20px 18px;padding:16px 0 0;border-top:1px solid var(--line)}
+.venue-reviews h3{font-size:14px;margin-bottom:8px}
+.venue-reviews p{font-size:14px;line-height:1.7;color:var(--muted)}
+@media(max-width:760px){.card-name-row{gap:4px 6px}.venue-reviews{margin-inline:15px}.rating-star{width:15px;height:15px}}
+
 /* Installation replaces the version badge in the header. */
 .install-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 15px;border:1px solid #d9cbbc;border-radius:9px;background:#fffdf8;color:var(--brand);font:inherit;font-size:14px;font-weight:650;white-space:nowrap}
 .install-button[hidden]{display:none}
