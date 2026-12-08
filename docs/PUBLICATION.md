@@ -69,6 +69,6 @@ GitHub Actions 또는 원본 없이 복제한 환경은 `public/data.js`로 빌�
 
 `scripts/search-discovery.cjs`가 데이터의 `checkedAt`과 등록 수로 두 XML을 생성합니다. `npm run build`가 public/와 dist/에 반영하며, 빌드할 때마다 갱신일을 현재 시각으로 꾸미지 않습니다. XML 두 파일은 공개 파일 허용 목록에 명시합니다.
 
-제목·description·canonical·OG·Twitter 카드·WebSite 구조화 데이터와 RSS 자동 발견 링크를 제공합니다. 현재 OG 이미지는 기존 `assets/goonam1.png`이며 실제 크기는 1254×1254입니다. 새 이미지는 1200×630px JPG/PNG를 프로젝트 폴더에 `og-image.jpg` 또는 `og-image.png`로 받은 후 공개 assets/로 복사하고 URL·형식·크기·대체 텍스트를 함께 갱신합니다. 파일이 없는 새 이미지 URL을 미리 배포하지 않습니다.
+제목·description·canonical·OG·Twitter 카드·WebSite 구조화 데이터와 RSS 자동 발견 링크를 제공합니다. 현재 OG 이미지는 사용자가 제공한 `assets/og-image.jpg`이며 실제 크기는 1200×630px(JPEG)입니다. OG·Twitter 이미지 URL·형식·크기·대체 텍스트를 함께 갱신했습니다. 루트의 이미지·PSD 편집 원본은 로컬에 보존하고, 배포용 JPG만 공개합니다. 이후 교체 시에도 실제 파일을 받은 뒤 연결합니다.
 
 배포 후 네이버 서치어드바이저와 Google Search Console의 등록된 사이트에 사이트맵을 제출할 수 있습니다. 네이버 RSS 제출에는 rss.xml 주소를 사용합니다. 소유확인·제출은 각 계정에서 수행하며, 파일 배포가 검색 결과 등록이나 순위를 보장하지는 않습니다.
