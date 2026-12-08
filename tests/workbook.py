@@ -13,6 +13,16 @@ spec.loader.exec_module(workbook)
 
 
 class WorkbookTests(unittest.TestCase):
+    def test_parking_support_and_phone_inquiry_preserve_distinct_filter_states(self):
+        for label, expected in [("주차지원", True), ("유선문의", None)]:
+            with self.subTest(label=label):
+                number, original = self.rows[0]
+                row = dict(original, 주차가능=label)
+                place = workbook.import_rows(self.data, [(number, row)], self.path.name, self.data["checkedAt"])["places"][0]
+                self.assertIs(place["parking"], expected)
+                self.assertEqual(place["parkingNote"], label)
+                self.assertEqual(place["parkingText"], label)
+
     @classmethod
     def setUpClass(cls):
         cls.path = ROOT / "업체정보/업체정보_간편입력.xlsx"
@@ -63,7 +73,7 @@ class WorkbookTests(unittest.TestCase):
         for row, p in zip(rows, self.data["places"]):
             for field, column in columns.items():
                 if field == "parking" and row[column] in workbook.PARKING_NOTES:
-                    self.assertIs(p[field], True)
+                    self.assertIs(p[field], workbook.PARKING_NOTES[row[column]])
                     self.assertEqual(p["parkingNote"], row[column])
                 else:
                     self.assertIs(p[field], workbook.flag(row[column]))

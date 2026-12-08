@@ -1,16 +1,20 @@
 const fs=require('node:fs'),path=require('node:path');
+function normalizeProvince(address){
+ const aliases={'서울특별시':'서울','경기도':'경기','인천광역시':'인천','부산광역시':'부산','강원특별자치도':'강원','강원도':'강원','전북특별자치도':'전북','전라북도':'전북','전남광주통합특별시':'전남광주'};
+ return String(address).trim().replace(/\s+/g,' ').replace(/^\S+(?= )/,name=>aliases[name]||name);
+}
 function streetAddress(address){
- const match=String(address).trim().match(/^(.+?\s[^\s]+(?:로|길))\s+(\d+(?:-\d+)?)(?=\s|$)/);
- return match?`${match[1]} ${match[2]}`.replace(/^서울특별시 /,'서울 ').replace(/^경기도 /,'경기 ').replace(/\s+/g,' '):null;
+ const match=normalizeProvince(address).match(/^(.+?\s[^\s]+(?:로|길))\s+(\d+(?:-\d+)?)(?=\s|$)/);
+ return match?`${match[1]} ${match[2]}`:null;
 }
 function addressQuery(address){
- const normalized=String(address).trim().replace(/^서울특별시 /,'서울 ').replace(/^경기도 /,'경기 ').replace(/^(인천|부산)광역시 /,'$1 ').replace(/\s+/g,' ');
+ const normalized=normalizeProvince(address);
  return streetAddress(normalized)??normalized.match(/^.+?\s[^\s]+[동리가] (?:산 ?)?\d+(?:-\d+)?(?=\s|$)/)?.[0]??null;
 }
 function selectAddressMatch(place,entry){
  const expected=addressQuery(place.address);
  if(!expected||entry?.query!==expected)return null;
- const matches=(entry.addresses||[]).filter(r=>r.addr?.trim()===expected&&r.is_alive==='Y'&&Number.isFinite(Number(r.lat))&&Number.isFinite(Number(r.lon))&&Number(r.lat)>33&&Number(r.lat)<39&&Number(r.lon)>124&&Number(r.lon)<132);
+ const matches=(entry.addresses||[]).filter(r=>normalizeProvince(r.addr)===expected&&r.is_alive==='Y'&&Number.isFinite(Number(r.lat))&&Number.isFinite(Number(r.lon))&&Number(r.lat)>33&&Number(r.lat)<39&&Number(r.lon)>124&&Number(r.lon)<132);
  if(!matches.length)return null;
  if(matches.some(r=>Math.abs(Number(r.lat)-Number(matches[0].lat))>.00001||Math.abs(Number(r.lon)-Number(matches[0].lon))>.00001))return null;
  return matches[0];

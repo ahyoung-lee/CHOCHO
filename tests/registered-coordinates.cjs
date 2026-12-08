@@ -1,6 +1,15 @@
 const assert=require('node:assert/strict');
 const {streetAddress,addressQuery,selectAddressMatch,applyCoordinates}=require('../scripts/apply-registered-coordinates.cjs');
 const data=require('../data/venues.json'),cache=require('../data/registered-kakao-address-cache.json');
+// Map-provider long province names must match workbook abbreviations, while all smaller address parts remain exact.
+for(const [short,full] of [['강원','강원특별자치도'],['전북','전북특별자치도'],['전남광주','전남광주통합특별시']]){
+ const place={address:short+' 속초시 조양동 1196-1'};
+ const match={addr:full+' 속초시 조양동 1196-1',is_alive:'Y',lat:38.18,lon:128.59};
+ const entry={query:place.address,addresses:[match]};
+ assert.equal(selectAddressMatch(place,entry),match,full+' abbreviation');
+ assert.equal(selectAddressMatch(place,{...entry,addresses:[{...match,addr:full+' 속초시 도문동 1196-1'}]}),null,'a different dong is not an alias');
+ assert.equal(selectAddressMatch(place,{...entry,addresses:[match,{...match,lat:38.2}]}),null,'alias matching must reject ambiguity');
+}
 assert.equal(streetAddress('서울특별시 송파구 삼전로 53 뜨레피움 지하1층'),'서울 송파구 삼전로 53');
 assert.equal(streetAddress('경기도 포천시 내촌면 매봉길 64-1 다동 1층'),'경기 포천시 내촌면 매봉길 64-1');
 assert.equal(streetAddress('경기 성남시 수정구 위례광장로 328 우성위례타워 1층'),'경기 성남시 수정구 위례광장로 328');
@@ -24,7 +33,7 @@ for(const p of data.places){
  }
  confirmedCount++;
  assert.equal(p.lat,Number(match.lat));assert.equal(p.lng,Number(match.lon));
- assert.equal(p.coordinateEvidence.matchedAddress,addressQuery(p.address));
+ assert.equal(addressQuery(p.coordinateEvidence.matchedAddress),addressQuery(p.address));
  assert.equal(p.position,streetAddress(p.address)?'도로명 주소 좌표 확인':'주소 좌표 확인');
  assert.equal(selectAddressMatch({...p,address:p.address.replace(/ (\d+)/,' 99999')},entry),null,'different number must be rejected');
  assert.equal(selectAddressMatch(p,{...entry,addresses:entry.addresses.map(r=>({...r,addr:r.addr.replace(/ (\d+)/,' 99999')}))}),null);

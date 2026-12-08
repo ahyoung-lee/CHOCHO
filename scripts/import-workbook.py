@@ -22,7 +22,7 @@ REGION_ALIASES = {
     "충청남도": "충남", "전라북도": "전북", "전북특별자치도": "전북", "전라남도": "전남",
     "경상북도": "경북", "경상남도": "경남", "제주도": "제주", "제주특별자치도": "제주",
 }
-PARKING_NOTES = {"발렛", "발렛가능", "공영주차장", "유료주차장 이용"}
+PARKING_NOTES = {"발렛": True, "발렛가능": True, "공영주차장": True, "유료주차장 이용": True, "주차지원": True, "유선문의": None}
 
 
 def read_rows(path):
@@ -136,7 +136,7 @@ def import_rows(previous, rows, filename, today):
         p["dogRule"] = p["registrationNote"] or reference_rule or "체중·견종·출입 조건은 방문 전 문의"
         parking = row.get("주차가능", "")
         if parking in PARKING_NOTES:
-            p.update(parking=True, parkingNote=parking, parkingText=parking)
+            p.update(parking=PARKING_NOTES[parking], parkingNote=parking, parkingText=parking)
         else:
             p.pop("parkingNote", None)
             p["parking"] = flag(parking)
